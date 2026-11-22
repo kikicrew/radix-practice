@@ -1,0 +1,13 @@
+{
+  "name": "radix-practice",
+  "version": "1.0.0",
+  "description": "Learn binary, octal, decimal and hex without mixing them up",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "test": "node tests/logic.test.js && node tests/ui.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

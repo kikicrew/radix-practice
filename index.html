@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진법 연습장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-bar">
+  <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true">
+    <rect width="48" height="48" rx="14" fill="var(--primary-container)"/>
+    <rect x="9" y="13" width="7" height="7" rx="2" fill="var(--b2)"/>
+    <rect x="20.5" y="13" width="7" height="7" rx="2" fill="var(--outline-var)"/>
+    <rect x="32" y="13" width="7" height="7" rx="2" fill="var(--b8)"/>
+    <rect x="9" y="28" width="7" height="7" rx="2" fill="var(--outline-var)"/>
+    <rect x="20.5" y="28" width="7" height="7" rx="2" fill="var(--b16)"/>
+    <rect x="32" y="28" width="7" height="7" rx="2" fill="var(--primary)"/>
+  </svg>
+  <div class="app-titles">
+    <h1 data-i18n="app.title"></h1>
+    <p data-i18n="app.subtitle"></p>
+  </div>
+  <button class="btn tonal lang-btn" id="langBtn" type="button" data-i18n="lang.switch" data-i18n-aria="lang.switchAria"></button>
+</header>
+
+<nav class="tabs" role="tablist" data-i18n-aria="nav.aria">
+  <button class="tab" role="tab" data-tab="place" data-i18n="tab.place"></button>
+  <button class="tab" role="tab" data-tab="convert" data-i18n="tab.convert"></button>
+  <button class="tab" role="tab" data-tab="cards" data-i18n="tab.cards"></button>
+  <button class="tab" role="tab" data-tab="quiz" data-i18n="tab.quiz"></button>
+  <button class="tab" role="tab" data-tab="stats" data-i18n="tab.stats"></button>
+</nav>
+
+<main>
+  <!-- 1. 자릿값 -->
+  <section class="panel" id="tab-place">
+    <div class="card">
+      <h2 data-i18n="place.title"></h2>
+      <p class="hint" data-i18n-html="place.hint"></p>
+      <div id="baseRows" class="base-rows"></div>
+      <p id="placeError" class="error-text" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 data-i18n="bits.title"></h2>
+        <div class="segmented" id="bitSize">
+          <button data-value="8" data-i18n="bits.8"></button>
+          <button data-value="16" data-i18n="bits.16"></button>
+        </div>
+      </div>
+      <p class="hint" data-i18n-html="bits.hint"></p>
+      <div id="bits" class="bits"></div>
+      <p id="bitSum" class="bit-sum"></p>
+      <div id="groups" class="group-lines"></div>
+    </div>
+
+    <div class="card tip">
+      <h2 data-i18n="tip.title"></h2>
+      <ul class="tips">
+        <li data-i18n-html="tip.1"></li>
+        <li data-i18n-html="tip.2"></li>
+        <li data-i18n-html="tip.3"></li>
+        <li data-i18n-html="tip.4"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 변환 원리 -->
+  <section class="panel" id="tab-convert" hidden>
+    <div class="card">
+      <h2 data-i18n="cv.title"></h2>
+      <div class="cv-form">
+        <input id="cvInput" class="field mono" value="45" autocomplete="off" spellcheck="false" data-i18n-aria="cv.inputAria">
+        <div class="cv-bases">
+          <select id="cvFrom" class="field" data-i18n-aria="cv.fromAria"></select>
+          <button id="cvSwap" class="icon-btn" type="button" data-i18n-aria="cv.swapAria">⇄</button>
+          <select id="cvTo" class="field" data-i18n-aria="cv.toAria"></select>
+        </div>
+        <button id="cvGo" class="btn filled" type="button" data-i18n="cv.go"></button>
+      </div>
+      <div class="examples" id="cvExamples"></div>
+      <p id="cvError" class="error-text" aria-live="polite"></p>
+      <div id="cvSteps" class="steps"></div>
+    </div>
+  </section>
+
+  <!-- 3. 암기 카드 -->
+  <section class="panel" id="tab-cards" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2 data-i18n="cards.title"></h2>
+        <select id="deckSel" class="field small" data-i18n-aria="cards.deckAria"></select>
+      </div>
+      <button id="flash" class="flash" type="button" data-i18n-aria="cards.flipAria">
+        <span class="flash-inner">
+          <span class="flash-face flash-front"></span>
+          <span class="flash-face flash-back"></span>
+        </span>
+      </button>
+      <p class="hint center" id="flashPos"></p>
+      <div class="row center">
+        <button class="btn tonal" id="flPrev" type="button" data-i18n="cards.prev"></button>
+        <button class="btn tonal" id="flShuffle" type="button" data-i18n="cards.shuffle"></button>
+        <button class="btn filled" id="flNext" type="button" data-i18n="cards.next"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="table.title"></h2>
+      <p class="hint" data-i18n="table.hint"></p>
+      <div class="table-wrap"><table id="hexTable" class="hex-table"></table></div>
+    </div>
+  </section>
+
+  <!-- 4. 퀴즈 -->
+  <section class="panel" id="tab-quiz" hidden>
+    <div class="card" id="quizSetup">
+      <h2 data-i18n="quiz.title"></h2>
+      <div class="setting">
+        <span class="label" data-i18n="quiz.mode"></span>
+        <div class="segmented" id="quizMode">
+          <button data-value="convert" data-i18n="mode.convert"></button>
+          <button data-value="trap" data-i18n="mode.trap"></button>
+          <button data-value="time" data-i18n="mode.time"></button>
+        </div>
+      </div>
+      <p class="hint" id="modeHint"></p>
+      <div class="setting" id="levelSetting">
+        <span class="label" data-i18n="quiz.level"></span>
+        <div class="segmented" id="quizLevel">
+          <button data-value="1" data-i18n="level.1"></button>
+          <button data-value="2" data-i18n="level.2"></button>
+          <button data-value="3" data-i18n="level.3"></button>
+        </div>
+      </div>
+      <button class="btn filled" id="quizStart" type="button" data-i18n="quiz.start"></button>
+    </div>
+
+    <div class="card" id="quizPlay" hidden>
+      <div class="quiz-top">
+        <span id="qScore" class="pill"></span>
+        <span id="qTimer" class="pill timer" hidden></span>
+        <span class="spacer"></span>
+        <button class="btn text" id="quizStop" type="button" data-i18n="quiz.stop"></button>
+      </div>
+      <div id="qPrompt" class="q-prompt"></div>
+      <form id="qForm" class="q-form" autocomplete="off">
+        <span id="qPrefix" class="q-prefix"></span>
+        <input id="qInput" class="field mono big" spellcheck="false" data-i18n-aria="quiz.answerAria">
+        <button class="btn filled" type="submit" id="qSubmit" data-i18n="quiz.submit"></button>
+      </form>
+      <div id="qChoices" class="choices" hidden></div>
+      <div id="qFeedback" aria-live="polite"></div>
+      <button class="btn filled" id="qNext" type="button" hidden data-i18n="quiz.next"></button>
+    </div>
+
+    <div class="card" id="quizSummary" hidden></div>
+  </section>
+
+  <!-- 5. 기록 -->
+  <section class="panel" id="tab-stats" hidden>
+    <div class="card">
+      <div class="stat-tiles" id="statTiles"></div>
+      <div id="weakBox"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 data-i18n="stats.byType"></h2>
+        <button class="btn text" id="statsReset" type="button" data-i18n="stats.reset"></button>
+      </div>
+      <p class="hint" data-i18n="stats.hint"></p>
+      <div id="statList" class="stat-list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="i18n.js"></script>
+<script src="convert.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
